@@ -27,4 +27,4 @@ JobMatch AI is an AI-powered application that helps users evaluate how well thei
 - [ ] LLM integration
 - [ ] Structured output
 - [ ] FastAPI backend
-- [ ] Frontend
+- [ ] Frontenddi
