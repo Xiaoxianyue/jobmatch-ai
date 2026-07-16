@@ -17,9 +17,21 @@ JobMatch AI is an AI-powered application that helps users evaluate how well thei
 
 - Python
 - FastAPI
-- OpenAI API
+- DeepSeek API (OpenAI-compatible)
 - PyMuPDF
 - Pydantic
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+```env
+LLM_API_KEY=your_deepseek_api_key_here
+LLM_MODEL=deepseek-chat
+```
+
+- `LLM_API_KEY`: API key used to authenticate with DeepSeek.
+- `LLM_MODEL`: DeepSeek model name used for LLM requests.
 
 ## Roadmap
 

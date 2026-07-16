@@ -1,12 +1,8 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
 
+from matching_service import extract_profiles, generate_detailed_match
 from matcher import calculate_match
-
-
-class MatchRequest(BaseModel):
-    resume: str
-    job_description: str
+from schemas import DetailedMatchResponse, ExtractionDetailResponse, MatchRequest
 
 app = FastAPI()
 
@@ -22,3 +18,13 @@ def health_check():
 @app.post("/match")
 def match_job(data: MatchRequest):
     return calculate_match(data.resume, data.job_description)
+
+
+@app.post("/match/detail", response_model=DetailedMatchResponse)
+def match_job_detail(data: MatchRequest) -> DetailedMatchResponse:
+    return generate_detailed_match(data.resume, data.job_description)
+
+
+@app.post("/extract/detail", response_model=ExtractionDetailResponse)
+def extract_detail(data: MatchRequest) -> ExtractionDetailResponse:
+    return extract_profiles(data.resume, data.job_description)
